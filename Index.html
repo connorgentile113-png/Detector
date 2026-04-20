@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PWA Detection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    .status {
+      font-size: 1.5rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PWA / Home Screen Detection</h1>
+  <div class="status" id="status">Checking...</div>
+
+  <script>
+    function isRunningStandalone() {
+      return window.navigator.standalone === true;
+    }
+
+    function isPWA() {
+      return window.matchMedia('(display-mode: standalone)').matches;
+    }
+
+    function detectMode() {
+      const statusEl = document.getElementById('status');
+
+      if (isRunningStandalone() || isPWA()) {
+        statusEl.textContent = "✅ Opened from Home Screen (Standalone Mode)";
+        statusEl.style.color = "green";
+      } else {
+        statusEl.textContent = "🌐 Opened in Browser (Safari/Chrome)";
+        statusEl.style.color = "blue";
+      }
+    }
+
+    detectMode();
+  </script>
+
+</body>
+</html>
